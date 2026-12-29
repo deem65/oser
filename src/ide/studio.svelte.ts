@@ -522,7 +522,9 @@ export class Studio {
     }
     if (push) {
       history.pushState({ from }, "", "/" + this.layout + dest);
-      if (this.layout === "split") this.open("lesson", "", false);
+
+      if (this.layout === "split") 
+        this.open("lesson", "", false);
     }
     return true;
   }
@@ -548,22 +550,27 @@ export class Studio {
       if (innerWidth > 880) this.editor.workspace.classList.add("closed");
     }
   }
+  
   collapse(value: boolean) {
     this.collapsed = value;
     store.set("roadmap-collapsed", value);
   }
+
   showPanel(name: string) {
     this.pane = name;
     this.editor.refresh();
   }
+
   readHref(dest: string) {
     return "/" + this.layout + this.route + "?read=" + encodeURIComponent(dest);
   }
+
   decorate(root: HTMLElement) {
     linkContent(root, this.catalog.pages, this.layout, this.route);
     bookLinks(root, this.books);
     updateBookLinks(root, this.books, this.attached);
   }
+  
   open(dest: string, fragment = "", push = true) {
     if (dest === "notes") {
       void this.setSide("notes");
@@ -673,13 +680,16 @@ export class Studio {
       } else if (same || (pages[dest] && dest !== prior)) root.scrollTop = 0;
     });
   }
+
   toggle(view: string) {
     this.open(!this.collapsed && this.active === view ? "lesson" : view);
   }
+
   map() {
     if (this.layout === "split") return this.open("projects");
     this.showLibrary("projects");
   }
+
   showLibrary(name: string) {
     this.library = name;
     void tick().then(() => {
@@ -688,12 +698,14 @@ export class Studio {
       if (innerWidth > 820) dlg.querySelector("input")?.focus();
     });
   }
+
   closeDialogs() {
     for (const id of ["libraryDialog", "reference"]) {
       const dlg = document.getElementById(id) as HTMLDialogElement | null;
       if (dlg?.open) dlg.close();
     }
   }
+
   read(dest: string, fragment = "", back = false) {
     if (this.layout === "split") return this.open(dest, fragment);
     const dlg = element("reference") as HTMLDialogElement;
@@ -712,11 +724,13 @@ export class Studio {
         body.querySelector("#" + CSS.escape(fragment))?.scrollIntoView();
     });
   }
+
   previousRef() {
     this.references.pop();
     if (this.currentRef)
       this.read(this.currentRef.dest, this.currentRef.fragment, true);
   }
+
   useInput() {
     const ide = this.editor;
     if (ide.busy)
@@ -736,6 +750,7 @@ export class Studio {
     this.changed();
     this.saveDraft();
   }
+
   click = (e: MouseEvent) => {
     if (!(e.target instanceof Element) || e.defaultPrevented || e.button !== 0)
       return;

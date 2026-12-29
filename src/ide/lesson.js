@@ -28,15 +28,18 @@ export function lesson(route, page, project, split = false) {
   platform.textContent = page.platform;
   if (split) {
     let first = 0;
+    
     for (const group of reader.querySelectorAll("details.review")) {
       const count = group.querySelectorAll(".question").length;
       const quiz = document.createElement("button");
+
       quiz.dataset.quiz = String(first);
       quiz.textContent =
         "Take quiz · " +
         count +
         (count === 1 ? " question" : " questions") +
         " →";
+
       group.replaceWith(quiz);
       first += count;
     }
