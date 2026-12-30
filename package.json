@@ -39,6 +39,9 @@
   },
   "dependencies": {
     "@astrojs/svelte": "9.1.7",
+    "@fontsource-variable/crimson-pro": "^6.0.2",
+    "@fontsource-variable/geist": "^6.0.2",
+    "@fontsource-variable/jetbrains-mono": "^6.0.2",
     "astro": "7.5.2",
     "better-auth": "1.7.31",
     "diff": "9.0.0",
