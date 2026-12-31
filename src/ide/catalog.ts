@@ -7,6 +7,7 @@ export type Project = {
   optional: boolean;
   lessons: string[];
 };
+
 export type Track = { id: string; name: string; projects: Project[] };
 export type Page = {
   title: string;
@@ -21,6 +22,7 @@ export type Page = {
   platform?: string;
   checks?: import("../lib/checks").ExampleCheck[];
 };
+
 export type Exercise = Page &
   Required<Pick<Page, "thread" | "project" | "position" | "platform">>;
 export type Catalog = {
@@ -56,9 +58,9 @@ export async function loadCatalog() {
     }
   return { ...data, projects, ordered };
 }
+
 export type Curriculum = Awaited<ReturnType<typeof loadCatalog>>;
-export const label = (p: Page) =>
-  p.position === "final" ? "Final project" : "Exercise " + p.position;
+export const label = (p: Page) => p.position === "final" ? "Final project" : "Exercise " + p.position;
 export const layouts = ["split", "tabs", "guided"];
 export const github = "https://github.com/sampsn/oser";
 export const discord = "https://discord.gg/T8PPGwX8hq";

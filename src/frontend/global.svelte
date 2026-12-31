@@ -7,6 +7,8 @@
 
 <style>
     :global(:root) {
+        --topbar-height: 48px;
+
         --font-interface: "Geist Variable", sans-serif;
         --font-content: "Crimson Pro Variable", serif;
         --font-code: "JetBrains Mono Variable", monospace;
@@ -16,6 +18,7 @@
 
         --border: #aaaaaa;
 
+        /* will be global customizable colors later */
         --gold: #f4dd88;
         --cyan: #64e5f1;
         --blue: #aacbff;
@@ -26,6 +29,16 @@
 
         /* function approximation f(x) = x^2(3-2x) */
         --smoothstep: cubic-bezier(0.333, 0, 0.667, 1);
+
+        --syntax-keyword: var(--blue);
+        --syntax-type: var(--cyan);
+        --syntax-string: var(--gold);
+        --syntax-number: var(--gold);
+        --syntax-definition: var(--gold);
+        --syntax-preprocessor: var(--blue);
+        --syntax-comment: #808080;
+        /* code mirror does not support namespaces - implement yourself */
+        --syntax-namespace: #b8a7df;
     }
 
     :global(body) {

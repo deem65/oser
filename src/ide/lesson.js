@@ -26,9 +26,10 @@ export function lesson(route, page, project, split = false) {
   const platform = title.nextElementSibling;
   platform.className = "platform";
   platform.textContent = page.platform;
+  
   if (split) {
     let first = 0;
-    
+
     for (const group of reader.querySelectorAll("details.review")) {
       const count = group.querySelectorAll(".question").length;
       const quiz = document.createElement("button");

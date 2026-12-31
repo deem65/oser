@@ -57,9 +57,14 @@
 <style>
     header {
         position: fixed;
-        top: 32px;
-        left: 50%;
-        transform: translateX(-50%);
+        inset: 0 0 auto;
+        height: var(--topbar-height);
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 0 16px;
+        background: var(--background);
+        border-bottom: 1px solid var(--border);
         z-index: 10;
     }
 
@@ -70,19 +75,22 @@
         border: none;
         background: transparent;
         cursor: pointer;
+        grid-column: 2;
+        width: 96px;
     }
 
     svg {
         display: block;
+        width: 100%;
+        height: auto;
     }
 
-    .indicator {
-        position: absolute;
-        inset: 0;
-        margin: auto;
-        width: 48px;
-        transition: transform var(--duration) var(--smoothstep);
-        pointer-events: none;
+    .indicator::before {
+        top: 0;
+    }
+
+    .indicator::after {
+        bottom: 0;
     }
 
     .indicator::before,
@@ -100,23 +108,22 @@
         );
     }
 
-    .indicator::before {
-        top: 0;
-    }
-
-    .indicator::after {
-        bottom: 0;
+    .indicator {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 40%;
+        transition: transform var(--duration) var(--smoothstep);
+        pointer-events: none;
     }
 
     [data-view="read"] .indicator {
-        transform: translateX(-30px);
-    }
+        transform: translateX(-62.5%);
+    }   
 
-    [data-view="split"] .indicator {
-        transform: translateX(0);
-    }
+
 
     [data-view="focus"] .indicator {
-        transform: translateX(30px);
+        transform: translateX(62.5%);
     }
 </style>

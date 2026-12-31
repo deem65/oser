@@ -62,38 +62,49 @@
     } catch {
       unavailable = true;
     }
+
     const copyGuest = !!user && sessionStorage.getItem("oser:copyGuest") === user.id;
+
     const storage = await openWorkspaces(
       (update) => Object.assign(status, update),
       user?.id,
       copyGuest,
     );
-    if (copyGuest) sessionStorage.removeItem("oser:copyGuest");
+
+    if (copyGuest) 
+    sessionStorage.removeItem("oser:copyGuest");
     return storage;
   }
+
   async function resolve(local: boolean) {
     s?.flush();
     await s?.storage.resolve(status.conflict, local);
   }
+
   async function start() {
     const [catalog, storage, { startEditor }] = await Promise.all([
       loadCatalog(),
       workspace(),
       import("./editor/editor.js"),
     ]);
+
     const studio = new Studio(catalog, storage, status);
+
     const editor = await startEditor({
       editorPrefs: prefs,
       workspaces: storage,
       lessonApp: studio,
       render: (changes: Partial<typeof ui>) => flushSync(() => Object.assign(ui, changes)),
     });
+
     s = studio;
+    
     await studio.start(editor);
   }
 
   onMount(() => {
     theme();
+    
     if (typeof BroadcastChannel !== "undefined") {
       channel = new BroadcastChannel("ser:account");
       channel.onmessage = () => {
@@ -101,10 +112,12 @@
         switchAccount();
       };
     }
+
     void start().catch((reason) => {
       console.error(reason);
       error = "The IDE could not start. " + reason.message;
     });
+    
     return () => {
       channel?.close();
       s?.storage.close();
@@ -118,10 +131,12 @@
     s?.flush();
     void s?.storage.flush();
   }}
+
   onpageshow={(e) => {
     if (e.persisted) location.reload();
   }}
 />
+
 <svelte:document
   onclick={(e) => s?.click(e)}
   onvisibilitychange={() => {
@@ -131,6 +146,7 @@
     }
   }}
 />
+
 <Icons />
 {#if s?.route}<Books studio={s} />{/if}
 <div

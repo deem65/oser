@@ -13,7 +13,7 @@
 <style>
     main {
         position: fixed;
-        inset: 0;
+        inset: var(--topbar-height) 0 0;
         overflow: hidden;
         --sidebar-width: 20%;
     }
@@ -38,6 +38,7 @@
     }
 
     .navigator {
+        border-right: 1px solid var(--border);
         transform: translateX(-100%);
         transition: transform var(--duration) var(--smoothstep);
     }
@@ -47,6 +48,7 @@
     }
 
     .studio {
+        border-left: 1px solid var(--border);
         transition: left var(--duration) var(--smoothstep);
     }
 
@@ -56,7 +58,6 @@
 
     [data-view="split"] .studio {
         left: var(--sidebar-width);
-        border-left: 1px solid var(--border);
     }
 
     [data-view="focus"] .studio {

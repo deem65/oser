@@ -54,6 +54,7 @@
     "@astrojs/check": "0.9.12",
     "@bjorn3/browser_wasi_shim": "0.4.2",
     "@cloudflare/workers-types": "5.20261217.1",
+    "@types/codemirror": "^5.60.18",
     "@types/node": "26.6.12",
     "codemirror": "5.65.21",
     "fake-indexeddb": "6.2.9",

@@ -1,19 +1,20 @@
 <script lang="ts">
-    import Editor from "./editor/editor.svelte";
+    import EditorComponent from "./editor/editor.svelte";
     import Terminal from "./terminal/terminal.svelte";
+    import { Editor } from "./editor/editor";
 
-    let terminalOpen = $state(true);
+    const editor = new Editor();
+
+    let isTerminalOpen = $state(true);
 </script>
 
 <section>
     <div class="editor">
-        <Editor />
+        <EditorComponent editor={editor} />
     </div>
 
-    <div class="terminal" class:collapsed={!terminalOpen}>
-        <button
-            onclick={() => terminalOpen = !terminalOpen}
-        >
+    <div class="terminal" class:collapsed={!isTerminalOpen}>
+        <button onclick={() => isTerminalOpen = !isTerminalOpen}>
             <!-- temp icon -->
             <svg width="20" height="20" viewBox="0 0 20 20">
                 <path
@@ -25,7 +26,7 @@
             </svg>
         </button>
 
-        <div hidden={!terminalOpen}>
+        <div hidden={!isTerminalOpen}>
             <Terminal />
         </div>
     </div>

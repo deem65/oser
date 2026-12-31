@@ -21,9 +21,7 @@ export default defineConfig({
           const workshop = process.env.OSER_LAB === "1";
           injectRoute({
             pattern: "/",
-            entrypoint: workshop
-              ? "./src/ide/Shell.astro"
-              : "./src/layouts/Home.astro",
+            entrypoint: workshop ? "./src/ide/Shell.astro" : "./src/layouts/Home.astro",
           });
           if (workshop) {
             injectRoute({
