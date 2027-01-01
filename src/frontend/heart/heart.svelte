@@ -6,8 +6,13 @@
     import Studio from "./studio/studio.svelte";
     import Global from "../global.svelte";
     import { Layout } from "./global/layout.svelte";
+    import { Theme } from "../theme.svelte";
+    import { onMount } from "svelte";
 
+    const theme = new Theme();
     const layout = new Layout();
+
+    onMount(() => theme.init());
 </script>
 
 <style>
@@ -28,7 +33,7 @@
         overflow: auto;
     }
 
-    .exercise,
+    .exercise,  
     .navigator {
         width: var(--sidebar-width);
     }
@@ -67,7 +72,7 @@
 
 <Global />
 
-<Topbar layout={layout} />
+<Topbar layout={layout} theme={theme}/>
 
 <main data-view={layout.view}>
     <div class="exercise" inert={layout.view !== "split"}>

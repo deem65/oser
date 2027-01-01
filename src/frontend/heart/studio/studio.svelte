@@ -56,13 +56,13 @@
     }
 
     .terminal.collapsed {
-        height: 36px;
+        height: 2.25rem;
     }
 
     button {
         position: absolute;
-        top: 8px;
-        right: 24px;
+        top: 0.5rem;
+        right: 1.5rem;
         padding: 0;
         border: none;
         background: transparent;
@@ -72,6 +72,8 @@
 
     button svg {
         display: block;
+        width: 1.25rem;
+        height: 1.25rem;
         transition: transform var(--duration) var(--smoothstep);
     }
 

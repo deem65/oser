@@ -6,8 +6,12 @@
 </script>
 
 <style>
+    /* for css globally use rem units instead of px */
     :global(:root) {
-        --topbar-height: 48px;
+        /* can't use `scale` because of codemirror */
+        font-size: 150%;
+
+        --topbar-height: 3rem;
 
         --font-interface: "Geist Variable", sans-serif;
         --font-content: "Crimson Pro Variable", serif;
@@ -41,6 +45,12 @@
         --syntax-namespace: #b8a7df;
     }
 
+    :global(:root[data-theme="light"]) {
+        --background: #ffffff;
+        --foreground: #080808;
+
+        color-scheme: light;
+    }
     :global(body) {
         margin: 0;
         background-color: var(--background);

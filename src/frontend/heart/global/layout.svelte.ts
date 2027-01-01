@@ -1,4 +1,5 @@
 export class Layout { 
+    /* for bidirectional swiping */
     private static readonly views = ["read", "split", "focus", "split"] as const;
     private index: number = $state(0);
 

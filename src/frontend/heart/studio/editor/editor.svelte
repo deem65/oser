@@ -29,7 +29,7 @@
         background: var(--background);
         color: var(--foreground);
         font-family: var(--font-code);
-        font-size: 16px;
+        font-size: 1rem;
     }
 
     /* syntax coloring (missing namespaces) */
